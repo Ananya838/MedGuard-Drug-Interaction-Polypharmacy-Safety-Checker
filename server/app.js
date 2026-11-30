@@ -36,7 +36,22 @@ app.use(
 );
 app.use(express.json());
 
-// Health check endpoint (for monitoring and deploy verification)
+// Root and health check endpoints
+app.get('/', (req, res) => {
+  res.json({
+    name: 'MedGuard Caregiver API',
+    status: 'online',
+    version: '0.1.0',
+    endpoints: {
+      health: '/api/health',
+      auth: '/api/auth',
+      medicines: '/api/medicines',
+      check: '/api/check',
+      patients: '/api/patients',
+    },
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'medguard-api' });
 });
