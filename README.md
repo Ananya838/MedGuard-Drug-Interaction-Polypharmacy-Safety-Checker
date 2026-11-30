@@ -68,6 +68,16 @@ Every finding uses fixed, human-authored severity action templates (`constants.j
 
 ---
 
+## Documentation
+
+Detailed technical and clinical documentation is available in the [`docs/`](docs/) directory:
+- 🏛️ **[System Architecture & Design](docs/ARCHITECTURE.md)**: High-level architectural diagrams, data flows, and security model.
+- 🔬 **[Clinical Safety Engine Specification](docs/SAFETY_ENGINE.md)**: Deep dive into the 9 deterministic clinical checks, Beers criteria, and dose limits.
+- 📡 **[REST API Reference](docs/API_REFERENCE.md)**: Complete endpoint specifications, authentication schemas, and request/response payloads.
+- 🚀 **[Cloud Deployment Guide](docs/DEPLOYMENT_GUIDE.md)**: Step-by-step instructions for deploying to Render, Supabase IPv4 Pooler, and Vercel.
+
+---
+
 ## Project Structure
 
 ```text
