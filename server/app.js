@@ -10,9 +10,27 @@ import { errorHandler } from './middleware/errorHandler.js';
 export const app = express();
 
 // Security and parser middleware
+const allowedOrigins = (config.CORS_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((s) => s.trim());
+
 app.use(
   cors({
-    origin: config.CORS_ORIGIN,
+    origin: (origin, callback) => {
+      // Allow requests with no origin (mobile apps, curl, health probes, Postman)
+      if (!origin) return callback(null, true);
+      if (
+        allowedOrigins.includes('*') ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('.vercel.app') ||
+        origin.endsWith('.netlify.app') ||
+        origin.endsWith('.onrender.com') ||
+        origin.startsWith('http://localhost:')
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
     credentials: true,
   })
 );
